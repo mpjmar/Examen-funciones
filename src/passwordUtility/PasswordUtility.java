@@ -282,4 +282,8 @@ public class PasswordUtility {
 	}
 
 
+	//	NIVEL 5
+	// ===================================
+	//    Clasificación de contraseñas
+	// ===================================
 }
