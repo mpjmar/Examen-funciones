@@ -1,0 +1,285 @@
+package passwordUtility;
+
+public class PasswordUtility {
+
+	//	NIVEL 1
+	// =======================================================
+	//    Funciones de Análisis de Caracteres Individuales
+	// =======================================================
+
+	/**
+	 * Determina si el caracter pasado es un espacio.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si el caracter {"code c"} es 
+	 * un espacio y {@code false} si no lo es.
+	 */
+	public static boolean esEspacio(char c) {
+		return c == ' ';
+	}
+
+	/**
+	 * Determina si el caracter pasado está entre {@code inicio}
+	 * y {@code fin}, ambos incluidos.
+	 * 
+	 * @param c un caracter.
+	 * @param inicio el caracter a partir del cual se empieza a buscar.
+	 * @param fin el caracter hasta el que se busca.
+	 * @return devuelve {@code true} si el caracter {@code c} está entre
+	 * {@code inicio} y {@code fin}, y {@code false} si no lo está.
+	 */
+	public static boolean estaEntre(char c, char incio, char fin) {
+		return c >= inicio && c <= fin;
+	}
+
+	/**
+	 * Determina si el caracter pasado es un dígito.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si el caracter {"code c"} es 
+	 * un dígito y {@code false} si no lo es.
+	 */
+	public static boolean esDigito(char c) {
+		return estaEntre(c, '0', '9');
+	}
+
+	/**
+	 * Determina si el caracter pasado es una letra minúscula.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si el caracter {"code c"} es 
+	 * una letra minúscula y {@code false} si no lo es.
+	 */
+	public static boolean esMinuscula(char c) {
+		return estaEntre(c, 'a', 'z');
+	}
+
+	/**
+	 * Determina si el caracter pasado es una letra mayúscula.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si el caracter {"code c"} es 
+	 * una letra mayúscula y {@code false} si no lo es.
+	 */
+	public static boolean esMayuscula(char c) {
+		return estaEntre(c, 'A', 'Z');
+	}
+
+	/**
+	 * Determina si el caracter pasado es una letra.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si el caracter {"code c"} es 
+	 * una letra y {@code false} si no lo es.
+	 */
+	public static boolean esLetra(char c) {
+		return esMinuscula(c) || esMayuscula(c);
+	}
+
+	/**
+	 * Determina si el caracter pasado es un símbolo.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si el caracter {"code c"} es 
+	 * un símbolo y {@code false} si no lo es.
+	 */
+	public static boolean esSimbolo(char c) {
+		return !esDigito(c) && !esLetra(c) && !esEspacio(c);
+	}
+
+
+	//	NIVEL 2
+	// =======================================
+	//    Funciones de Análisis de Cadenas
+	// =======================================
+
+	/**
+	 * Determina si la cadena contine al menos un dígito.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si la cadena {"code s"} contine
+	 * un símbolo y {@code false} si no.
+	 */
+	public static boolean contieneDigito(String s) {
+		return contieneCaracter(s, "digito");
+	}
+
+	/**
+	 * Determina si la cadena contine al menos una minúscula.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si la cadena {"code s"} contine
+	 * una minúscula y {@code false} si no.
+	 */
+	public static boolean contieneMinuscula(String s) {
+		return contieneCaracter(s, "minuscula");
+	}
+
+	/**
+	 * Determina si la cadena contine al menos una mayúscula.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si la cadena {"code s"} contine
+	 * una mayúscula y {@code false} si no.
+	 */
+	public static boolean contieneMayuscula(String s) {
+		return contieneCaracter(s, "mayuscula");
+	}
+
+	/**
+	 * Determina si la cadena contine al menos un símbolo.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si la cadena {"code s"} contine
+	 * un símbolo y {@code false} si no.
+	 */
+	public static boolean contieneSímbolo(String s) {
+		return contieneCaracter(s, "simbolo");
+	}
+
+	/**
+	 * Determina si la cadena contine únicamentre letras.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si la cadena {"code s"} contine
+	 * únicamente letras y {@code false} si no.
+	 */
+	public static boolean esSoloLetras(String s) {
+		if (s == null || s == "")
+			return false;
+		for (int i = 0; i < s.length(); i++)
+			if (!esLetra(charAt(i)))
+				return false;
+		return true;
+	}
+
+	/**
+	 * Determina si la cadena contine un tipo de caracter.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si la cadena {"code s"} contine
+	 * ese tipo de caracter y {@code false} si no.
+	 */
+	private static boolean contieneCaracter(String s, String tipo) {
+		if (s == null)
+			return false;
+
+		for (int i = 0; i < s.length(); i++)
+			if (esDeTipo(s.charAt(i), tipo))
+				return true;
+		return false;
+	}
+
+	/**
+	 * Determina si el tipo pasado como parámetro se encuentra en la lista.
+	 * 
+	 * @param c un caracter.
+	 * @return devuelve {@code true} si el tipo pasado se encuentra en la lista
+	 *  y {@code false} si no.
+	 */
+	private static boolean esDeTipo(char c, String tipo) {
+		switch (tipo) {
+			case "digito": return esDigito(c);
+			case "minuscula": return esMinuscula(c);
+			case "mayuscula": return esMayuscula(c);
+			case "simbolo": return esSimbolo(c);
+			default: return false;
+		}
+	}
+
+
+	//	NIVEL 3
+	// =====================================
+	//    Funciones de Análisis General
+	// =====================================
+
+	/**
+	 * Determina si la contraseña pasada como parámetro tiene un mínimo de 
+	 * caracteres.
+	 * 
+	 * @param password la contraseña a comprobar.
+	 * @param minimo la longitud mínima requerida.
+	 * @return devuelve {@code true} si la contraseña {@code password} tiene
+	 * al menos {@code minimo} caracteres.
+	 */
+	public static boolean tieneLongitudMinima(String password, int minimo) {
+		return password != null && password.length() >= minimo;
+	}
+
+	/**
+	 * Determina cuántos tipos distintos de caracteres contine la contraseña pasada 
+	 * como parámetro.
+	 * <p>
+	 * Los tipos son:
+	 * <ul>
+	 * 	<li>minúsculas</li>
+	 * 	<li>mayúsculas</li>
+	 * 	<li>dígitos</li>
+	 * 	<li>símbolos</li>
+	 * </ul>
+	 * 
+	 * @param password la contraseña a comprobar.
+	 * @return devuelve cuántos tipos de caracteres tiene la contraseña {@code password}.
+	 */
+	public static int contarTiposCaracteres(String password) {
+		if (password == null)
+			return 0;
+		int tipos = 0;
+		if (contieneCaracter(password, "minuscula")) tipos++;
+		if (contieneCaracter(password, "mayuscula")) tipos++;
+		if (contieneCaracter(password, "digito")) tipos++;
+		if (contieneCaracter(password, "simbolo")) tipos++;
+		return tipos;
+	}
+
+
+	//	NIVEL 4
+	// ================================
+	//    Funciones de Sanitización
+	// ================================
+
+	/**
+	 * Elimina los espacios al inicio y al final de la cadena sin usar trim().
+	 * 
+	 * @param s el String al que se le quieren eliminar los espacios.
+	 * @return el String resultante.
+	 */
+	public static String eliminarEspaciosExtremos(String s) {
+
+	}
+	
+	/**
+	 * Reduce los grupos de espacios consecutivos dejando como máximo 
+	 * {@code minimoEspacios}.
+	 * 
+	 * @param s el String al que se le quieren reducir los espacios.
+	 * @param minimoEspacios el tamaño de espacios máximo.
+	 * @return el String resultante.
+	 */
+	public static void reducirEspacios(String s, int minimoEspacios) {
+
+	}
+
+	/**
+	 * Elimina todos los espacios dentro de la cadena pasada como parámetro.
+	 * 
+	 * @param s el String al que se le quieren eliminar los espacios.
+	 * @return el String resultante.
+	 */
+	public static void eliminarEspaciosInternos(String s) {
+
+	}
+
+	/**
+	 * Limpia la contraseña que se pasa como parámetro eliminando espacios
+	 * extremos y espacios internos.
+	 * 
+	 * @param s el String al que se quieren eliminar los espacios.
+	 * @return el String resultante.
+	 */
+	public static void sanitizarPassword(String s) {
+
+	}
+
+
+}
