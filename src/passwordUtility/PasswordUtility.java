@@ -28,7 +28,7 @@ public class PasswordUtility {
 	 * @return devuelve {@code true} si el caracter {@code c} está entre
 	 * {@code inicio} y {@code fin}, y {@code false} si no lo está.
 	 */
-	public static boolean estaEntre(char c, char incio, char fin) {
+	public static boolean estaEntre(char c, char inicio, char fin) {
 		return c >= inicio && c <= fin;
 	}
 
@@ -148,7 +148,7 @@ public class PasswordUtility {
 		if (s == null || s == "")
 			return false;
 		for (int i = 0; i < s.length(); i++)
-			if (!esLetra(charAt(i)))
+			if (!esLetra(s.charAt(i)))
 				return false;
 		return true;
 	}
@@ -239,15 +239,59 @@ public class PasswordUtility {
 	// ================================
 
 	/**
-	 * Elimina los espacios al inicio y al final de la cadena sin usar trim().
+	 * Elimina los espacios al inicio y al final de la cadena.
 	 * 
 	 * @param s el String al que se le quieren eliminar los espacios.
 	 * @return el String resultante.
 	 */
 	public static String eliminarEspaciosExtremos(String s) {
+		if (s == null) return "";
+		int inicio = encontrarPrimerCaracter(s);
+		int fin = encontrarUltimoCaracter(s);
+		if (inicio > fin) return "";
+		return extraerString(s, inicio, fin);
+	}
 
+	/**
+	 * Encuentra el primer caracter que no es un espacio de la cadena.
+	 * 
+	 * @param s el String al que se le quieren eliminar los espacios.
+	 * @return la posición del primer caracter que no es un espacio.
+	 */
+	public static int encontrarPrimerCaracter(String s) {
+		int pos = 0;
+		while (pos < s.length() && esEspacio(s.charAt(pos))) pos++;
+		return pos;
+	}
+
+	/**
+	 * Encuentra el ultimo caracter que no es un espacio de la cadena.
+	 * 
+	 * @param s el String al que se le quieren eliminar los espacios.
+	 * @return la posición del último caracter que no es un espacio.
+	 */
+	public static int encontrarUltimoCaracter(String s) {
+		int pos = s.length() - 1;
+		while (pos >= 0 && esEspacio(s.charAt(pos))) pos--;
+		return pos;
 	}
 	
+	/**
+	 * Extrae la porción de String entre las posiciones pasadas como 
+	 * parámetros.
+	 * @param s el String que se quiere recortar.
+	 * @param incio la posición inicial.
+	 * @param fin la posición final.
+	 * @return la porción del String {@code s} entre {@code inicio} y
+	 * {@code fin}.
+	 */
+	public static String extraerString(String s, int inicio, int fin) {
+		String res = "";
+		for (int i = inicio; i <= fin; i++)
+			res += s.charAt(i);
+		return res;
+	}
+
 	/**
 	 * Reduce los grupos de espacios consecutivos dejando como máximo 
 	 * {@code minimoEspacios}.
@@ -256,8 +300,23 @@ public class PasswordUtility {
 	 * @param minimoEspacios el tamaño de espacios máximo.
 	 * @return el String resultante.
 	 */
-	public static void reducirEspacios(String s, int minimoEspacios) {
+	public static String reducirEspacios(String s, int minimoEspacios) {
+		if (s == null || s.isEmpty()) return "";
 
+		String res = "";
+		int espacios = 0;
+		for (int i = 0; i < s.length(); i++) {
+			if (esEspacio(s.charAt(i))) {
+				espacios++;
+				if (espacios <= minimoEspacios)
+					res += s.charAt(i);
+			}
+			else {
+				espacios = 0;
+				res += s.charAt(i);
+			}
+		}
+		return res;
 	}
 
 	/**
@@ -266,8 +325,8 @@ public class PasswordUtility {
 	 * @param s el String al que se le quieren eliminar los espacios.
 	 * @return el String resultante.
 	 */
-	public static void eliminarEspaciosInternos(String s) {
-
+	public static String eliminarEspaciosInternos(String s) {
+		return reducirEspacios(s, 0);
 	}
 
 	/**
@@ -277,8 +336,11 @@ public class PasswordUtility {
 	 * @param s el String al que se quieren eliminar los espacios.
 	 * @return el String resultante.
 	 */
-	public static void sanitizarPassword(String s) {
-
+	public static String sanitizarPassword(String s) {
+		if (s == null) return "";
+		
+		String res = eliminarEspaciosExtremos(s);
+		return eliminarEspaciosInternos(res);
 	}
 
 
@@ -286,4 +348,36 @@ public class PasswordUtility {
 	// ===================================
 	//    Clasificación de contraseñas
 	// ===================================
+
+	/**
+	 * Clasifica la contraseña pasada por parámetro con longitud mínima 0 
+	 * (sin restricción de longitud).
+	 * 
+	 * @param password la contraseña a evaluar.
+	 * @return la clasificación de {@code password} de acuerdo a los criterios establecidos.
+	 */
+	public static String clasificarPassword(String password) {
+		return clasificarPassword(password, 0);
+	}
+	/**
+	 * Clasifica la contraseña pasada por parámetro de acuerdo a una serie de criterios.
+	 * 
+	 * @param password la contraseña a evaluar.
+	 * @param longitudMinima la longitud mínima de {@code password}.
+	 * @return la clasificación de {@code password} de acuerdo a los criterios establecidos.
+	 */
+	public static String clasificarPassword(String password, int longitudMinima) {
+		String clasificacion = ""; 
+		if (password == null) 
+			clasificacion = "INVALIDA";
+
+		String sanitizada = sanitizarPassword(password);
+		if (contarTiposCaracteres(sanitizada) == 1 || sanitizada.length() < longitudMinima)
+			clasificacion = "DEBIL";
+		else if (contarTiposCaracteres(sanitizada) == 2)
+			clasificacion = "MEDIA";
+		else if (contarTiposCaracteres(sanitizada) >= 3)
+			clasificacion = "FUERTE";
+		return clasificacion;
+	}
 }
